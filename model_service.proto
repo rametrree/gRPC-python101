@@ -1,0 +1,16 @@
+syntax = "proto3";
+
+package modelservice;
+
+message PredictRequest {
+  bytes image_data = 1;  // รับรูปภาพแบบ binary data
+}
+
+message PredictResponse {
+  string label = 1;      // ชื่อคลาสที่โมเดลทำนาย
+  float confidence = 2;  // ความมั่นใจ (probability)
+}
+
+service ModelService {
+  rpc Predict(PredictRequest) returns (PredictResponse);
+}
